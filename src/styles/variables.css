@@ -1,0 +1,50 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg:        #f5f4f0;
+  --surface:   #ffffff;
+  --border:    #e8e6df;
+  --border2:   #d4d0c6;
+  --text:      #18181b;
+  --text2:     #52525b;
+  --text3:     #a1a1aa;
+
+  --blue:      #2563eb;
+  --blue-bg:   #eff6ff;
+  --blue-br:   #bfdbfe;
+
+  --green:     #16a34a;
+  --green-bg:  #f0fdf4;
+  --green-br:  #bbf7d0;
+
+  --amber:     #b45309;
+  --amber-bg:  #fffbeb;
+  --amber-br:  #fde68a;
+
+  --red:       #dc2626;
+  --red-bg:    #fef2f2;
+  --red-br:    #fecaca;
+
+  --nav-h:     60px;
+  --sidebar-w: 232px;
+  --radius:    10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+}
+
+html { font-size: 16px; scroll-behavior: smooth; }
+
+body {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+a    { color: inherit; text-decoration: none; }
+button { font-family: inherit; cursor: pointer; border: none; background: none; }
+input, select, textarea { font-family: inherit; font-size: 14px; }
+img { max-width: 100%; display: block; }

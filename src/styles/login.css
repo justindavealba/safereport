@@ -1,0 +1,147 @@
+/* ── Login page layout ── */
+.login-page {
+  min-height: 100vh;
+  display: flex;
+}
+
+/* ── Left hero panel ── */
+.login-left {
+  flex: 1;
+  background: var(--text);
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 48px 56px;
+  position: relative; overflow: hidden;
+}
+.login-left::before {
+  content: ''; position: absolute; top: -40px; left: -40px;
+  width: 200px; height: 200px;
+  border: 30px solid rgba(255,255,255,.04); border-radius: 50%;
+}
+.login-left::after {
+  content: ''; position: absolute; bottom: -60px; right: -60px;
+  width: 300px; height: 300px;
+  border: 40px solid rgba(255,255,255,.04); border-radius: 50%;
+}
+
+.hero-icon {
+  width: 56px; height: 56px;
+  background: rgba(255,255,255,.12);
+  border-radius: 16px;
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 24px;
+  border: 1px solid rgba(255,255,255,.15);
+}
+.hero-icon svg { width: 28px; height: 28px; }
+
+.hero-h1 { font-size: 36px; font-weight: 800; color: #fff; margin-bottom: 8px; line-height: 1.1; }
+.hero-p  { font-size: 14px; color: rgba(255,255,255,.55); margin-bottom: 28px; }
+
+.hero-pills { display: flex; flex-direction: column; gap: 8px; }
+.hero-pill  {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(255,255,255,.08);
+  border: 1px solid rgba(255,255,255,.12);
+  color: rgba(255,255,255,.75);
+  padding: 8px 14px; border-radius: 20px;
+  font-size: 13px; font-weight: 500;
+  width: fit-content;
+}
+
+.hero-quote {
+  margin-top: auto; padding-top: 40px;
+  border-top: 1px solid rgba(255,255,255,.1);
+}
+.hero-quote blockquote {
+  font-size: 14px; color: rgba(255,255,255,.6);
+  line-height: 1.7; font-style: italic; margin-bottom: 6px;
+}
+.hero-quote cite { font-size: 12px; color: rgba(255,255,255,.35); font-style: normal; }
+
+/* ── Right form panel ── */
+.login-right {
+  width: 420px;
+  display: flex; align-items: center; justify-content: center;
+  padding: 32px 28px;
+  background: var(--bg);
+}
+.login-card {
+  width: 100%; max-width: 380px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: 32px 28px;
+}
+.login-logo {
+  width: 44px; height: 44px;
+  background: var(--text); border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 14px;
+}
+.login-logo svg { width: 22px; height: 22px; }
+.login-hdr      { text-align: center; margin-bottom: 24px; }
+.login-hdr h2   { font-size: 20px; font-weight: 700; margin-bottom: 4px; }
+.login-hdr p    { font-size: 13px; color: var(--text3); }
+
+/* ── Role switcher ── */
+.role-sw {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+  margin-bottom: 20px;
+  background: var(--bg); border: 1px solid var(--border);
+  border-radius: 10px; padding: 4px;
+}
+.role-btn {
+  display: flex; align-items: center; justify-content: center; gap: 7px;
+  padding: 9px 12px; border-radius: 8px;
+  font-size: 13px; font-weight: 600;
+  color: var(--text3); cursor: pointer; transition: .2s;
+  border: none; background: none; font-family: inherit;
+}
+.role-btn.active { background: var(--surface); color: var(--text); box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+
+/* ── Login alert ── */
+.login-alert {
+  padding: 10px 12px; border-radius: 8px;
+  font-size: 12px; margin-bottom: 14px;
+  background: var(--red-bg); color: var(--red);
+  border: 1px solid var(--red-br);
+}
+
+/* ── Submit button ── */
+.submit-btn {
+  width: 100%; padding: 11px;
+  background: var(--text); color: #fff;
+  border: none; border-radius: 9px;
+  font-size: 14px; font-weight: 700;
+  cursor: pointer; transition: .15s;
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  margin-top: 6px; font-family: inherit;
+}
+.submit-btn:hover    { background: #333; }
+.submit-btn:disabled { opacity: .7; pointer-events: none; }
+
+/* ── Demo hint ── */
+.demo-hint > p {
+  font-size: 11px; font-weight: 600; color: var(--text3);
+  text-transform: uppercase; letter-spacing: .5px;
+  text-align: center; margin-bottom: 8px;
+}
+.demo-creds { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.demo-cred  {
+  background: var(--bg); border: 1px solid var(--border);
+  border-radius: 8px; padding: 8px 10px;
+  cursor: pointer; transition: .15s;
+}
+.demo-cred:hover { border-color: var(--border2); background: var(--surface); }
+.demo-cred strong { display: block; font-size: 12px; font-weight: 600; margin-bottom: 1px; }
+.demo-cred span   { font-size: 10px; color: var(--text3); }
+
+/* ── Responsive login ── */
+@media (max-width: 768px) {
+  .login-page    { flex-direction: column; }
+  .login-left    { padding: 32px 24px 28px; min-height: 0; }
+  .hero-h1       { font-size: 26px; }
+  .hero-quote    { display: none; }
+  .hero-pills    { flex-direction: row; flex-wrap: wrap; }
+  .login-right   { width: 100%; padding: 24px 16px; align-items: flex-start; }
+  .login-card    { border-radius: 16px; padding: 24px 20px; }
+}
